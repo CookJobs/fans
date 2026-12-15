@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小谢后援会 · 2026发癫专用</title>
+<style>
+  :root{
+    --pink:#ff2e97; --cyan:#00f0ff; --yellow:#ffe600; --purple:#b026ff;
+    --green:#39ff14; --bg:#08060f; --white:#fff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    background:var(--bg); color:var(--white); overflow-x:hidden;
+    background-image:
+      radial-gradient(circle at 15% 20%,rgba(255,46,151,.18),transparent 35%),
+      radial-gradient(circle at 85% 60%,rgba(0,240,255,.15),transparent 35%),
+      radial-gradient(circle at 50% 100%,rgba(176,38,255,.18),transparent 40%);
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:999;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0,rgba(0,0,0,.12) 1px,transparent 1px,transparent 3px);
+    mix-blend-mode:overlay;opacity:.4;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+  .marquee{
+    position:relative;overflow:hidden;white-space:nowrap;z-index:20;
+    background:linear-gradient(90deg,var(--pink),var(--purple),var(--cyan),var(--yellow));
+    background-size:300% 100%;animation:bgflow 6s linear infinite;
+    color:#000;font-weight:900;font-size:15px;padding:8px 0;letter-spacing:1px;
+  }
+  .marquee div{display:inline-block;padding-left:100%;animation:scrollleft 30s linear infinite}
+  .marquee span{margin:0 26px}
+  @keyframes scrollleft{to{transform:translateX(-100%)}}
+  @keyframes bgflow{to{background-position:300% 0}}
+
+  nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+    background:rgba(8,6,15,.72);border-bottom:2px solid var(--pink)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .logo{font-weight:900;font-size:20px;color:var(--yellow);text-shadow:0 0 12px var(--pink)}
+  .logo small{font-size:11px;color:var(--cyan);display:block;font-weight:400;letter-spacing:2px}
+  .navlinks{display:flex;gap:14px;font-size:14px;font-weight:700}
+  .navlinks a{padding:6px 9px;border-radius:8px;transition:.2s}
+  .navlinks a:hover{background:var(--pink);color:#000;transform:rotate(-3deg)}
+
+  .hero{text-align:center;padding:64px 18px 40px;position:relative}
+  .badge{display:inline-block;border:2px dashed var(--cyan);color:var(--cyan);
+    padding:5px 16px;border-radius:30px;font-size:13px;font-weight:700;
+    animation:spin 9s linear infinite;margin-bottom:22px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .hero h1{font-size:clamp(72px,17vw,190px);line-height:.9;font-weight:900;letter-spacing:-6px;
+    background:linear-gradient(45deg,var(--yellow),var(--pink),var(--cyan),var(--green),var(--purple));
+    background-size:400% 400%;animation:rainbow 5s ease infinite;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 0 18px rgba(255,46,151,.55))}
+  @keyframes rainbow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+  .hero .sub{margin-top:10px;font-size:clamp(16px,3vw,24px);font-weight:800;color:var(--yellow)}
+  .hero .sub b{color:var(--pink);animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.desc{max-width:680px;margin:20px auto 0;color:#c9c2d6;font-size:14px;line-height:1.9}
+  .hero-btns{margin-top:28px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{border:none;cursor:pointer;font-weight:900;font-size:15px;padding:14px 26px;border-radius:14px;
+    color:#000;background:var(--yellow);box-shadow:5px 5px 0 var(--pink);transition:.12s;font-family:inherit}
+  .btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--pink)}
+  .btn:active{transform:translate(5px,5px);box-shadow:0 0 0 var(--pink)}
+  .btn.alt{background:var(--cyan);box-shadow:5px 5px 0 var(--purple)}
+  .btn.alt:hover{box-shadow:2px 2px 0 var(--purple)}
+  .btn.alt:active{box-shadow:0 0 0 var(--purple)}
+  .floaty{position:absolute;font-size:26px;animation:float 4s ease-in-out infinite;pointer-events:none}
+  @keyframes float{50%{transform:translateY(-18px) rotate(15deg)}}
+
+  section{padding:54px 0;position:relative}
+  .sec-title{font-size:30px;font-weight:900;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .sec-title .no{color:var(--pink);font-size:18px;border:2px solid var(--pink);padding:2px 8px;border-radius:6px;transform:rotate(-6deg)}
+  .sec-sub{color:#a89fb8;font-size:13px;margin-bottom:26px}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+  .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
+    border-radius:16px;padding:20px;position:relative;overflow:hidden}
+  .card:hover{border-color:var(--cyan);transform:translateY(-4px);transition:.25s}
+  .stat-card .label{font-size:13px;color:#bdb4cc;display:flex;justify-content:space-between}
+  .stat-card .value{font-size:28px;font-weight:900;margin:6px 0 12px;color:var(--yellow)}
+  .bar{height:10px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:20px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+  .c1{background:linear-gradient(90deg,var(--pink),var(--yellow))}
+  .c2{background:linear-gradient(90deg,var(--cyan),var(--purple))}
+  .c3{background:linear-gradient(90deg,var(--green),var(--cyan))}
+  .c4{background:linear-gradient(90deg,var(--yellow),var(--pink))}
+
+  .rank-box{background:linear-gradient(135deg,rgba(255,46,151,.12),rgba(176,38,255,.12));
+    border:2px solid var(--pink);border-radius:22px;padding:34px;text-align:center;
+    box-shadow:0 0 40px rgba(255,46,151,.18) inset}
+  .rank-num{font-size:60px;font-weight:900;color:var(--yellow);text-shadow:0 0 20px var(--pink);line-height:1;word-break:break-all}
+  .rank-num small{font-size:16px;color:var(--cyan);display:block;font-weight:600;margin-top:6px;letter-spacing:2px}
+  .rank-btn{margin-top:22px;font-size:18px;padding:16px 38px}
+  .rank-tier{margin-top:16px;font-size:14px;color:#d8cfe6}
+  .tier-tag{color:var(--green);font-weight:900;font-size:17px}
+
+  .gen-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:780px;margin:0 auto}
+  .gen-output{min-height:130px;background:#0d0a18;border:2px dashed var(--purple);border-radius:16px;
+    display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;
+    font-size:clamp(17px,3vw,25px);font-weight:900;line-height:1.7;color:var(--cyan)}
+  .gen-output.shake{animation:shake .4s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px) rotate(-2deg)}75%{transform:translateX(8px) rotate(2deg)}}
+  .gen-controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .mode-switch{display:flex;gap:8px;justify-content:center;margin-top:6px;flex-wrap:wrap}
+  .chip{border:1px solid var(--cyan);color:var(--cyan);background:transparent;padding:7px 16px;border-radius:20px;cursor:pointer;font-size:13px;font-weight:700;font-family:inherit}
+  .chip.active{background:var(--cyan);color:#000}
+
+  .muyu{text-align:center}
+  .fish-btn{font-size:90px;background:none;border:none;cursor:pointer;line-height:1;
+    filter:drop-shadow(0 0 18px rgba(255,230,0,.5));transition:.05s;user-select:none}
+  .fish-btn:active{transform:scale(.85) rotate(-8deg)}
+  .merit{font-size:20px;color:var(--yellow);font-weight:900;margin-top:10px}
+  .merit-num{color:var(--green);font-size:30px}
+  .merit-pop{position:fixed;font-weight:900;color:var(--yellow);font-size:22px;animation:popup 1s ease-out forwards;pointer-events:none}
+  @keyframes popup{to{transform:translateY(-70px) scale(1.3);opacity:0}}
+
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .quote{background:rgba(255,255,255,.04);border-left:4px solid var(--pink);border-radius:0 12px 12px 0;
+    padding:16px 18px;font-size:14px;line-height:1.7;color:#e8e1f0}
+  .quote:nth-child(2n){border-color:var(--cyan)}
+  .quote:nth-child(3n){border-color:var(--green)}
+  .quote .who{display:block;margin-top:8px;font-size:11px;color:#8f879e}
+
+  footer{text-align:center;padding:40px 18px 34px;border-top:1px solid rgba(255,255,255,.1);color:#7d7591;font-size:12px;line-height:2}
+  footer b{color:var(--pink)}
+  .disclaimer{max-width:660px;margin:10px auto 0;color:#5f5870}
+
+  #toast{position:fixed;left:50%;bottom:34px;transform:translateX(-50%) translateY(80px);z-index:1000;
+    background:var(--yellow);color:#000;font-weight:900;padding:12px 24px;border-radius:30px;
+    box-shadow:0 6px 24px rgba(0,0,0,.5);opacity:0;transition:.3s;font-size:14px;pointer-events:none;max-width:90vw;text-align:center}
+  #toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+  @media(max-width:640px){
+    .navlinks{display:none}
+    .hero{padding-top:44px}
+    section{padding:40px 0}
+    .rank-num{font-size:44px}
+  }
+</style>
+</head>
+<body>
+
+<div class="marquee"><div>
+  <span>🔥 小谢后援会 · 2026全员发癫中</span><span>小谢这颜值，夯爆了</span>
+  <span>贵是贵了点，但处着不烧心</span><span>生命畏惧时间，时间畏惧野生狗奶</span>
+  <span>康神开播了？真的假的？我靠真开播了</span><span>没胖，我真比以前瘦了</span>
+  <span>你可曾在雪山救过一只狐狸？</span><span>我的大结果就是小谢</span>
+  <span>别太荒谬，他怎么这么帅</span><span>🔥 小谢后援会 · 2026全员发癫中</span>
+  <span>小谢这颜值，夯爆了</span><span>贵是贵了点，但处着不烧心</span>
+  <span>康神开播了？真的假的？我靠真开播了</span>
+</div></div>
+
+<nav><div class="wrap">
+  <div class="logo">小谢后援会<small>XIE FAN CLUB · 2026限定</small></div>
+  <div class="navlinks">
+    <a href="#stats">数据</a><a href="#rank">打榜</a><a href="#gen">发电站</a>
+    <a href="#muyu">功德箱</a><a href="#quotes">名言录</a>
+  </div>
+</div></nav>
+
+<header class="hero">
+  <span class="floaty" style="top:18%;left:12%;animation-delay:.2s">🐴</span>
+  <span class="floaty" style="top:30%;right:14%;animation-delay:1s">🥛</span>
+  <span class="floaty" style="bottom:22%;left:20%;animation-delay:1.7s">🔥</span>
+  <span class="floaty" style="bottom:28%;right:18%;animation-delay:.6s">🦊</span>
+  <div class="wrap">
+    <div class="badge">⚠ 本站含2026抖音高浓度热梗，观看前请备好缓存</div>
+    <h1>小谢</h1>
+    <div class="sub">后援会 · <b>发癫专用</b> · 2026限定</div>
+    <p class="desc">这是一份献给小谢的、纯度存疑的应援。一半是彩虹屁，一半是损友刀。<br>康神开播了？真的假的？——不管了，先给小谢整个大结果。</p>
+    <div class="hero-btns">
+      <button class="btn" data-scroll="rank">💥 给小谢整个大结果</button>
+      <button class="btn alt" data-scroll="gen">🎲 随机发癫</button>
+    </div>
+  </div>
+</header>
+
+<section id="stats"><div class="wrap">
+  <div class="sec-title"><span class="no">01</span> 小谢数据面板 <span style="font-size:14px;color:#8f879e">（实时，无法验证）</span></div>
+  <div class="sec-sub">以下评级均由本后援会「严肃品鉴」得出，夯爆了就是夯爆了。</div>
+  <div class="stats">
+    <div class="card stat-card"><div class="label"><span>颜值评级</span><span>夯爆了</span></div><div class="value">夯爆了</div><div class="bar"><i class="c1" data-w="99"></i></div></div>
+    <div class="card stat-card"><div class="label"><span>靠谱指数</span><span>不烧心</span></div><div class="value">不烧心</div><div class="bar"><i class="c2" data-w="92"></i></div></div>
+    <div class="card stat-card"><div class="label"><span>抽象浓度</span><span>野生狗奶</span></div><div class="value">∞ 永恒</div><div class="bar"><i class="c3" data-w="100"></i></div></div>
+    <div class="card stat-card"><div class="label"><span>开播状态</span><span>kskbl</span></div><div class="value">康神开播了</div><div class="bar"><i class="c4" data-w="100"></i></div></div>
+  </div>
+</div></section>
+
+<section id="rank"><div class="wrap">
+  <div class="sec-title"><span class="no">02</span> 打榜 · 送小谢一个大结果</div>
+  <div class="sec-sub">点一下就是一个大结果。别问有什么用，问就是认真.jpg</div>
+  <div class="rank-box">
+    <div class="rank-num"><span id="rankNum">0</span><small>小谢今日累计大结果</small></div>
+    <button class="btn rank-btn" id="rankBtn">💥 给小谢整个大结果</button>
+    <div class="rank-tier">当前段位：<span class="tier-tag" id="tier">奥德赛时期（迷茫新人）</span></div>
+  </div>
+</div></section>
+
+<section id="gen"><div class="wrap">
+  <div class="sec-title"><span class="no">03</span> 赛博发电站 · 彩虹屁 / 损友刀</div>
+  <div class="sec-sub">一键生成纯度100%的2026热梗发言，吹捧与背刺仅一线之隔。</div>
+  <div class="gen-grid">
+    <div class="gen-output" id="genOutput">「点一下，看看今天怎么形容小谢」</div>
+    <div class="mode-switch">
+      <button class="chip active" data-mode="praise">🌈 彩虹屁模式</button>
+      <button class="chip" data-mode="roast">🔪 损友刀模式</button>
+    </div>
+    <div class="gen-controls"><button class="btn" id="genBtn">🎲 再发一次癫</button></div>
+  </div>
+</div></section>
+
+<section id="muyu"><div class="wrap">
+  <div class="sec-title"><span class="no">04</span> 电子功德箱</div>
+  <div class="sec-sub">敲一下，积一份功德。愿你和小谢都：不烧心，不吃压力。</div>
+  <div class="muyu">
+    <button class="fish-btn" id="fishBtn" title="敲我">🪵</button>
+    <div class="merit">累计功德：<span class="merit-num" id="meritNum">0</span></div>
+    <div class="sec-sub" id="meritWord" style="margin-top:12px">敲一下，愿你今日：不烧心，不吃压力。</div>
+  </div>
+</div></section>
+
+<section id="quotes"><div class="wrap">
+  <div class="sec-title"><span class="no">05</span> 小谢名言录（真实度存疑）</div>
+  <div class="sec-sub">以下均为2026抖音热梗改编，如有雷同，那就是小谢本人说的。</div>
+  <div class="quotes" id="quoteList"></div>
+</div></section>
+
+<footer>
+  <div>「小谢后援会」· 一个<b>纯度存疑</b>的粉丝网站 · 2026限定</div>
+  <p class="disclaimer">本站热梗均取自2026年抖音平台，含《咬文嚼字》2026十大流行语、《语言文字周报》2026十大网络流行语、无畏契约电竞圈 kskbl 系列，以及全年短视频爆梗。野生狗奶为二创道具，现实不存在，切勿当真。</p>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  // ---- 工具 ----
+  var toastEl=document.getElementById('toast');var toastTimer;
+  function toast(t){toastEl.textContent=t;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){toastEl.classList.remove('show')},1800)}
+  function lsGet(k,d){try{var v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+  function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+
+  // ---- 滚动按钮 ----
+  document.querySelectorAll('[data-scroll]').forEach(function(b){
+    b.addEventListener('click',function(){var el=document.getElementById(b.getAttribute('data-scroll'));if(el)el.scrollIntoView()});
+  });
+
+  // ---- 打榜 ----
+  var results=lsGet('xie_results',0);
+  var rankNum=document.getElementById('rankNum'),tier=document.getElementById('tier');
+  function renderRank(){
+    rankNum.textContent=results;
+    tier.textContent=results<10?'奥德赛时期（迷茫新人）':results<50?'初见雏形（有点夯）':results<200?'严肃品鉴（夯爆了）':results<1000?'大结果大户':'野生狗奶级（永恒不朽）';
+  }
+  renderRank();
+  var rankFeedback=['大结果+1！','夯爆了！','不烧心的一次打call','康神开播了，你也开播了','再来一个大结果','别太荒谬，又+1','zdjd，真加了'];
+  document.getElementById('rankBtn').addEventListener('click',function(){
+    results++;lsSet('xie_results',results);renderRank();
+    toast(rankFeedback[Math.floor(Math.random()*rankFeedback.length)]);
+  });
+
+  // ---- 生成器 ----
+  var praise=[
+    '小谢这颜值，夯爆了，属于是把评判标准按在地上摩擦。',
+    '贵是贵了点，但看小谢，不烧心。',
+    '生命畏惧时间，时间畏惧野生狗奶，而小谢无所畏惧。',
+    '康神开播了？真的假的？——我靠真开播了，是小谢！',
+    '小谢一出场，我的CPU直接烧了，但心是好的，不烧心。',
+    '没胖，小谢是真没胖，比以前瘦了（认真脸）。',
+    '万物皆可67，但小谢不是67，小谢是夯爆了。',
+    '别太荒谬，他怎么可以又帅又有活人感。',
+    '小谢的帅是手搓出来的，不是AI一键生成的。',
+    '你可曾在雪山救过一只狐狸？——没有，但小谢救过我的精神状态。'
+  ];
+  var roast=[
+    '小谢，你的胆子真是肥嘟嘟的。',
+    '隔壁班来了个正太，小谢你根本扭不过他。',
+    '小谢一开口，我的脚趾直接来个覆面系转场。',
+    '别太荒谬，小谢你这是开启低模式生活了？粗糙但快乐。',
+    '小谢的脑回路属于奥德赛时期，至今没抵达伊萨卡。',
+    '分币不掏还想让我打call，小谢你把零成本浪漫玩明白了。',
+    '你就是朱之文！——不，你是小谢，大后果制造机。',
+    '小谢，你这是要保送抖音大学吗？',
+    '已严肃品鉴：小谢今日份抽象，夯爆了（贬义）。',
+    '康神开播了？小谢你也开播了，然后光速下播是吧，kskbl。'
+  ];
+  var mode='praise';
+  var genOutput=document.getElementById('genOutput');
+  function generate(){
+    var arr=mode==='praise'?praise:roast;
+    var txt=arr[Math.floor(Math.random()*arr.length)];
+    genOutput.textContent='「'+txt+'」';
+    genOutput.classList.remove('shake');void genOutput.offsetWidth;genOutput.classList.add('shake');
+  }
+  document.getElementById('genBtn').addEventListener('click',generate);
+  document.querySelectorAll('.chip').forEach(function(c){
+    c.addEventListener('click',function(){
+      document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});
+      c.classList.add('active');mode=c.getAttribute('data-mode');generate();
+    });
+  });
+
+  // ---- 木鱼 ----
+  var merit=lsGet('xie_merit',0);
+  var meritNum=document.getElementById('meritNum'),meritWord=document.getElementById('meritWord');
+  meritNum.textContent=merit;
+  var meritWords=['康神开播了，明天见。','今日份不烧心，已达成。','纯过日子，挺好。','不吃压力，压力自己吃。','手搓功德，拒绝AI一键生成。','夏天就要step step，慢慢来。','zdjd，功德真的加了。','没胖，我敲完更瘦了。'];
+  document.getElementById('fishBtn').addEventListener('click',function(e){
+    merit++;lsSet('xie_merit',merit);meritNum.textContent=merit;
+    meritWord.textContent=meritWords[Math.floor(Math.random()*meritWords.length)];
+    var pop=document.createElement('div');pop.className='merit-pop';pop.textContent='功德+1';
+    pop.style.left=(e.clientX-20)+'px';pop.style.top=(e.clientY-20)+'px';
+    document.body.appendChild(pop);setTimeout(function(){pop.remove()},1000);
+  });
+
+  // ---- 名言录 ----
+  var quotes=[
+    ['我画地为牢，厉娜。','—— 小谢看到成绩单时'],
+    ['做完你的，做你的。','—— 小谢催我打call时'],
+    ['一定要出类拔萃吗？不能吃饱就睡吗？','—— 小谢的躺平宣言'],
+    ['我的超能力，就是事事超出我的能力。','—— 小谢期末周'],
+    ['康神开播了？真的假的？','—— 小谢发现自己在热搜上'],
+    ['没胖，我真比以前瘦了。','—— 小谢面对体重秤'],
+    ['贵是贵了点，但处着不烧心。','—— 小谢的人品评价'],
+    ['我不是狐狸，我是酱板鸭！','—— 小谢的自我介绍'],
+    ['来杯好茶摇一摇。','—— 小谢的社交圣经'],
+    ['我靠真开播了！','—— 小谢的开学宣言']
+  ];
+  document.getElementById('quoteList').innerHTML=quotes.map(function(q){return '<div class="quote">'+q[0]+'<span class="who">'+q[1]+'</span></div>'}).join('');
+
+  // ---- 进度条动画 ----
+  setTimeout(function(){document.querySelectorAll('.bar i').forEach(function(i){i.style.width=i.getAttribute('data-w')+'%'})},300);
+
+  // ---- 点击冒 emoji（避开输入与按钮）----
+  var emojis=['🔥','💖','🐴','🥛','🦊','✨','⭐','😂'];
+  document.addEventListener('click',function(e){
+    if(e.target.closest('input,button,a'))return;
+    var s=document.createElement('span');
+    s.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.cssText='position:fixed;left:'+e.clientX+'px;top:'+e.clientY+'px;font-size:22px;pointer-events:none;z-index:998;transition:all .9s ease-out';
+    document.body.appendChild(s);
+    requestAnimationFrame(function(){
+      s.style.transform='translate('+(Math.random()*60-30)+'px,-80px) rotate('+(Math.random()*60-30)+'deg)';
+      s.style.opacity='0';
+    });
+    setTimeout(function(){s.remove()},950);
+  });
+})();
+</script>
+</body>
+</html>
